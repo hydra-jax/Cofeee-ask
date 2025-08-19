@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coffee Date</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(to top, #fff3e6, #ffe9d6);
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+    }
+
+    /* Coffee Jar */
+    .coffee-jar {
+      width: 100px;
+      height: 150px;
+      background: #b5651d;
+      border-radius: 20px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+    }
+
+    .coffee-jar::after {
+      content: "";
+      position: absolute;
+      top: -20px;
+      left: 25px;
+      width: 50px;
+      height: 20px;
+      background: #333;
+      border-radius: 10px;
+    }
+
+    /* Pouring Stream */
+    .stream {
+      width: 20px;
+      height: 0;
+      background: #6f4e37;
+      position: absolute;
+      top: 150px;
+      left: 40px;
+      border-radius: 10px;
+      transition: height 2s;
+    }
+
+    /* Cup */
+    .cup {
+      margin-top: 60px;
+      width: 140px;
+      height: 100px;
+      background: #fff;
+      border: 4px solid #333;
+      border-radius: 0 0 70px 70px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+    }
+
+    /* Handle */
+    .cup::after {
+      content: "";
+      position: absolute;
+      right: -35px;
+      top: 25px;
+      width: 50px;
+      height: 50px;
+      border: 6px solid #333;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    /* Coffee inside cup */
+    .coffee {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 0%;
+      background: #6f4e37;
+      transition: height 2s ease-in;
+    }
+
+    /* Cute message */
+    .message {
+      margin-top: 40px;
+      font-size: 1.4rem;
+      opacity: 0;
+      transition: opacity 2s;
+    }
+  </style>
+</head>
+<body>
+  <div class="coffee-jar" onclick="pourCoffee()"></div>
+  <div class="stream" id="stream"></div>
+  <div class="cup">
+    <div class="coffee" id="coffee"></div>
+  </div>
+  <div class="message" id="message">☕🐻 Would you like to go for a coffee date? 💖</div>
+
+  <script>
+    function pourCoffee() {
+      let stream = document.getElementById("stream");
+      let coffee = document.getElementById("coffee");
+      let message = document.getElementById("message");
+
+      // Start pouring stream
+      stream.style.height = "80px";
+
+      // Fill the cup
+      setTimeout(() => {
+        coffee.style.height = "80%";
+      }, 500);
+
+      // Stop pouring + show message
+      setTimeout(() => {
+        stream.style.height = "0px";
+        message.style.opacity = "1";
+      }, 2500);
+    }
+  </script>
+</body>
+</html>
